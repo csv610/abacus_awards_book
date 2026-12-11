@@ -1,3 +1,4 @@
+#include <bit>
 #include <iostream>
 #include <numeric>
 #include <vector>
@@ -26,7 +27,7 @@ long long permanent_ryser(const std::vector<std::vector<int>>& a) {
             for (int col = 0; col < n; ++col) if (mask & (1 << col)) sum += a[row][col];
             product *= sum;
         }
-        int omitted = n - __builtin_popcount(static_cast<unsigned>(mask));
+        int omitted = n - std::popcount(static_cast<unsigned>(mask));
         total += (omitted % 2 ? -product : product);
     }
     return total;

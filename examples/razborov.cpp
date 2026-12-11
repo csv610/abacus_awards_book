@@ -1,3 +1,4 @@
+#include <bit>
 #include <iostream>
 #include <vector>
 
@@ -29,6 +30,6 @@ int main() {
     std::cout << "low <= high coordinatewise: " << std::boolalpha << !monotone(low, high) << '\n';
     std::cout << "Parity drops when an input rises, so no AND/OR-only circuit computes it.\n";
     std::vector<int> parity_table(8);
-    for (int mask = 0; mask < 8; ++mask) parity_table[mask] = __builtin_popcount(static_cast<unsigned>(mask)) % 2;
+    for (int mask = 0; mask < 8; ++mask) parity_table[mask] = std::popcount(static_cast<unsigned>(mask)) % 2;
     std::cout << "parity monotone: " << is_monotone_function(parity_table, 3) << '\n';
 }
